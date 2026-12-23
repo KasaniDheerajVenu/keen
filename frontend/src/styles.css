@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+/*
+  KEEN Imperial design system.
+  Light: sunlit ivory parchment, sapphire ink, imperial gold leaf.
+  Dark: velvet sapphire night, metallic gold, jewel-tone verdicts.
+  Verdict colours are reserved for decisions: emerald = resolve, amber = retry, crimson = escalate.
+*/
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  --font-display: "Sora Variable", "Manrope Variable", system-ui, sans-serif;
+  --font-sans: "Manrope Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+/* Light: lavender glass. Dark: deep indigo night with floating light. Verdict colours stay reserved for decisions. */
+:root {
+  color-scheme: light;
+  --canvas: #f4f0ff;
+  --canvas-deep: #e9e1ff;
+  --surface: rgba(255, 255, 255, .72);
+  --surface-raised: rgba(255, 255, 255, .9);
+  --surface-sunk: rgba(124, 58, 237, .06);
+  --ink: #1c1336;
+  --ink-soft: #40345f;
+  --ink-mute: #6e6489;
+  --line: rgba(124, 58, 237, .14);
+  --line-strong: rgba(124, 58, 237, .28);
+  --gold: #7c3aed;
+  --gold-bright: #a855f7;
+  --gold-pale: #ede4ff;
+  --sapphire: #5b5bf0;
+  --sapphire-deep: #4338ca;
+  --tyrian: #db2777;
+  --resolve: #0d9466;
+  --retry: #c26a00;
+  --escalate: #d61f69;
+  --resolve-soft: rgba(13, 148, 102, .12);
+  --retry-soft: rgba(194, 106, 0, .12);
+  --escalate-soft: rgba(214, 31, 105, .1);
+  --focus: #7c3aed;
+  --select: rgba(124, 58, 237, .1);
+  --select-edge: rgba(124, 58, 237, .32);
+  --glass-blur: 18px;
+  --shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 18px 40px -22px rgba(76, 29, 149, .35);
+  --gilt: linear-gradient(120deg, #6d28d9 0%, #a855f7 50%, #ec4899 100%);
+  --gilt-ink: linear-gradient(120deg, #6d28d9 0%, #a855f7 55%, #db2777 100%);
+  --on-accent: #ffffff;
+  --grain: none;
+  --damask: radial-gradient(40rem 30rem at 8% -5%, rgba(168, 85, 247, .28), transparent 60%),
+    radial-gradient(36rem 28rem at 100% 10%, rgba(236, 72, 153, .16), transparent 60%),
+    radial-gradient(40rem 34rem at 55% 115%, rgba(99, 102, 241, .2), transparent 60%);
+}
+
+[data-theme=dark] {
+  color-scheme: dark;
+  --canvas: #06041a;
+  --canvas-deep: #030210;
+  --surface: rgba(16, 14, 46, .62);
+  --surface-raised: rgba(26, 23, 70, .78);
+  --surface-sunk: rgba(110, 130, 255, .07);
+  --ink: #eef0ff;
+  --ink-soft: #c6c9f0;
+  --ink-mute: #8d90bd;
+  --line: rgba(130, 145, 255, .14);
+  --line-strong: rgba(130, 145, 255, .3);
+  --gold: #7c9cff;
+  --gold-bright: #a78bfa;
+  --gold-pale: #dbe3ff;
+  --sapphire: #60a5fa;
+  --sapphire-deep: #3b5bdb;
+  --tyrian: #f472b6;
+  --resolve: #34d399;
+  --retry: #fbbf24;
+  --escalate: #fb7185;
+  --resolve-soft: rgba(52, 211, 153, .13);
+  --retry-soft: rgba(251, 191, 36, .13);
+  --escalate-soft: rgba(251, 113, 133, .14);
+  --focus: #a78bfa;
+  --select: rgba(124, 156, 255, .14);
+  --select-edge: rgba(124, 156, 255, .38);
+  --glass-blur: 16px;
+  --shadow: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 24px 60px -30px rgba(0, 0, 0, .9), 0 0 0 1px rgba(124, 156, 255, .04);
+  --gilt: linear-gradient(120deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+  --gilt-ink: linear-gradient(120deg, #93c5fd 0%, #c4b5fd 55%, #f9a8d4 100%);
+  --on-accent: #ffffff;
+  --grain: none;
+  --damask: radial-gradient(45rem 30rem at 0% 0%, rgba(59, 130, 246, .16), transparent 60%),
+    radial-gradient(40rem 30rem at 100% 100%, rgba(139, 92, 246, .14), transparent 60%);
+}
+
+@layer base {
+html, body, #root { min-height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--damask), var(--canvas);
+  background-attachment: fixed;
+  font-feature-settings: "tnum" 1, "ss01" 1;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--gold-pale); color: #1c1336; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+a { color: var(--sapphire); }
+
+h1, h2, h3, .display { font-family: var(--font-display); font-optical-sizing: auto; letter-spacing: -.01em; }
+h1 { font-size: clamp(1.6rem, 1.15rem + 1.4vw, 2.3rem); font-weight: 650; line-height: 1.12; margin: 0; letter-spacing: -.025em; }
+h2 { font-size: 1.15rem; font-weight: 640; margin: 0; letter-spacing: -.015em; }
+h3 { font-size: 1rem; font-weight: 620; margin: 0; }
+
+}
+
+@layer components {
+/* Gold-leaf text for the few places that deserve it. */
+.gilt-text { background: var(--gilt-ink); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.gilt-rule { height: 2px; background: var(--gilt); border: 0; opacity: .8; }
+
+/* Surfaces: panels are ledgers with a gilt top edge, not generic cards. */
+.panel {
+  position: relative;
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.3);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.3);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+.panel::before {
+  content: ""; position: absolute; inset: -1px 24px auto; height: 1px;
+  background: var(--gilt); opacity: .55; pointer-events: none;
+}
+.panel-flat { background: var(--surface-sunk); border: 1px solid var(--line); border-radius: 12px; }
+.hairline { border-color: var(--line); }
+
+.verdict-RESOLVE { --verdict: var(--resolve); --verdict-soft: var(--resolve-soft); }
+.verdict-RETRY { --verdict: var(--retry); --verdict-soft: var(--retry-soft); }
+.verdict-ESCALATE { --verdict: var(--escalate); --verdict-soft: var(--escalate-soft); }
+.verdict-chip {
+  display: inline-flex; align-items: center; gap: .35rem; padding: .15rem .6rem; border-radius: 999px;
+  font-size: .75rem; font-weight: 700; color: var(--verdict, var(--ink-soft));
+  background: var(--verdict-soft, var(--surface-sunk)); border: 1px solid color-mix(in oklab, var(--verdict, var(--line)) 35%, transparent);
+}
+.verdict-chip::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: currentColor; }
+
+.seal {
+  display: grid; place-items: center; border-radius: 50%; color: var(--on-accent);
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .45), transparent 45%), var(--gilt);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--gold) 22%, transparent), 0 10px 24px -10px color-mix(in oklab, var(--gold-bright) 80%, transparent);
+}
+
+.scrollbar-thin { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.recharts-cartesian-grid line { stroke: var(--line); }
+.recharts-text { fill: var(--ink-mute); font-size: 11px; }
+.recharts-tooltip-wrapper { outline: none; }
+
+}
+
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+.skeleton { background: linear-gradient(90deg, var(--surface-sunk), color-mix(in oklab, var(--gold) 14%, var(--surface-sunk)), var(--surface-sunk)); background-size: 200% 100%; animation: shimmer 1.6s linear infinite; border-radius: 10px; }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--escalate) 60%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+.pulse { animation: pulse-ring 1.8s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* cmdk palette */
+[cmdk-overlay] { position: fixed; inset: 0; background: rgba(6, 4, 26, .5); backdrop-filter: blur(3px); z-index: 60; }
+[cmdk-dialog] { position: fixed; top: 12vh; left: 50%; transform: translateX(-50%); width: min(680px, 94vw); z-index: 61; }
+[cmdk-item] { display: flex; align-items: center; gap: .65rem; padding: .6rem .75rem; border-radius: 10px; cursor: pointer; color: var(--ink-soft); font-size: .9rem; }
+[cmdk-item][data-selected=true] { background: color-mix(in oklab, var(--gold) 16%, transparent); color: var(--ink); }
+[cmdk-group-heading] { padding: .5rem .75rem .25rem; font-size: .72rem; color: var(--ink-mute); font-weight: 700; }
+[cmdk-input] { all: unset; flex: 1; font-size: 1rem; color: var(--ink); }

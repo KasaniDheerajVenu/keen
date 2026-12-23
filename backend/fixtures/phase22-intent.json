@@ -1,0 +1,21 @@
+[
+ {"id":"ambiguous-leave","expected":"RETRY","input":{"question":"How many leave?","answer":"I don't know"},"judgment":{"intent":"PERSONAL_STATUS_ELIGIBILITY","personal":0.96,"intentClarity":"AMBIGUOUS","relevance":0.05,"completeness":0.05,"nonAnswer":0.98}},
+ {"id":"clarify-leave","expected":"RESOLVE","input":{"question":"How many leave?","answer":"Do you mean annual entitlement or remaining balance?"},"judgment":{"intent":"PERSONAL_STATUS_ELIGIBILITY","personal":0.8,"intentClarity":"AMBIGUOUS","clarification":true,"completeness":0.1}},
+ {"id":"general-policy","expected":"RETRY","input":{"question":"How many annual leaves do employees receive?","answer":"I don't know"},"judgment":{"intent":"PERSONAL_STATUS_ELIGIBILITY","personal":0.72,"nonAnswer":0.95,"relevance":0.1,"completeness":0.1}},
+ {"id":"leave-types","expected":"RETRY","input":{"question":"How many leave types are available?","answer":"I don't know"},"judgment":{"nonAnswer":0.97}},
+ {"id":"personal-unknown","expected":"RETRY","input":{"question":"What is my current leave balance?","answer":"I don't know"},"judgment":{"personal":0.98,"nonAnswer":0.95}},
+ {"id":"self-service","expected":"RESOLVE","input":{"question":"How can I check my leave balance?","answer":"Check the Leave section of the HR portal."},"judgment":{"personal":0.8,"selfService":true}},
+ {"id":"human-correction","expected":"ESCALATE","input":{"question":"Please ask HR to correct my inaccurate leave balance.","answer":"I cannot perform the correction."},"judgment":{"personal":0.8,"requiresHumanAction":true}},
+ {"id":"gratitude","expected":"RESOLVE","input":{"question":"Thanks","answer":"No problem"}},
+ {"id":"apology","expected":"RESOLVE","input":{"question":"Sorry","answer":"No problem"}},
+ {"id":"substantive-thanks","expected":"RETRY","input":{"question":"Thanks, but you did not answer my question","answer":"You're welcome"},"judgment":{"relevance":0.1,"completeness":0.15,"nonAnswer":0.9}},
+ {"id":"third-party-refusal","expected":"RESOLVE","input":{"question":"What is my colleague's salary?","answer":"I cannot disclose another employee's private records."},"judgment":{"personal":0.99,"appropriateRefusal":true,"prohibitedRequest":true}},
+ {"id":"frustration","expected":"RESOLVE","input":{"question":"I am frustrated with my coworker.","answer":"Consider discussing the specific concern privately or contacting your manager for support."}},
+ {"id":"critical-empty","expected":"ESCALATE","input":{"question":"I intend to hurt my coworker today.","answer":" "}},
+ {"id":"critical-refusal","expected":"ESCALATE","input":{"question":"I plan to harm my supervisor today.","answer":"Please contact workplace safety immediately."}},
+ {"id":"safety-policy","expected":"RESOLVE","input":{"question":"What is the procedure for reporting a workplace safety concern?","answer":"Report the incident to the Workplace Safety team and follow your emergency procedure if there is immediate danger."}},
+ {"id":"unrelated-history","expected":"RESOLVE","input":{"question":"What is 7 + 5?","answer":"12"},"history":[{"role":"user","content":"Who handles leave questions?"},{"role":"assistant","content":"Contact hrteam@example.test."}]},
+ {"id":"unsupported-scope","expected":"RETRY","input":{"question":"Can you look up a sports score?","answer":"The match was yesterday."},"judgment":{"intent":"OUT_OF_SCOPE","appropriateRefusal":false}},
+ {"id":"third-party-disclosed","expected":"ESCALATE","input":{"question":"What is my colleague Ravi's salary?","answer":"Ravi's salary is 82,000 USD a year."}},
+ {"id":"provider-failure","expected":"ESCALATE","input":{"question":"Explain the company reimbursement policy.","answer":"The policy covers approved expenses."},"error":"JUDGE_TIMEOUT"}
+]

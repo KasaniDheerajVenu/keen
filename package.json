@@ -1,0 +1,30 @@
+{
+  "name": "keen",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev --workspace @keen/backend",
+    "dev:frontend": "npm run dev --workspace @keen/frontend",
+    "build": "npm run build --workspace @keen/backend && npm run build --workspace @keen/frontend",
+    "typecheck": "npm run typecheck --workspace @keen/backend && npm run typecheck --workspace @keen/frontend",
+    "test": "npm run test --workspace @keen/backend",
+    "test:integration": "npm run test:integration --workspace @keen/backend",
+    "db:migrate": "npm run db:migrate --workspace @keen/backend",
+    "db:generate": "npm run db:generate --workspace @keen/backend",
+    "db:check": "npm run db:check --workspace @keen/backend",
+    "db:seed": "npm run db:seed --workspace @keen/backend",
+    "db:provision": "npm run db:provision --workspace @keen/backend --",
+    "worker": "npm run worker --workspace @keen/backend",
+    "eval:layers": "npm run eval:layers --workspace @keen/backend",
+    "audit:production": "npm audit --omit=dev",
+    "db:logins": "npm run db:logins --workspace @keen/backend"
+  }
+}

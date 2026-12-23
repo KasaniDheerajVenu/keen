@@ -1,0 +1,72 @@
+[
+  {
+    "id": "separate-approval-and-deadline",
+    "input": {
+      "question": "Who approves equipment requests when is the form due? Give two bullets.",
+      "answer": "- The team lead approves equipment requests.\n- Submit the form by Friday."
+    },
+    "expected": "RESOLVE",
+    "primaryIntent": "Find the approval owner and deadline for equipment requests",
+    "secondaryIntents": ["Find the form deadline"],
+    "mandatory": ["Identify the approver", "State the deadline"],
+    "optional": [],
+    "constraints": ["Two bullets"]
+  },
+  {
+    "id": "comparison-one-side-missing",
+    "input": {
+      "question": "Compare visitor and contractor badge renewal without covering initial registration.",
+      "answer": "Visitors renew at the front desk. The front desk checks visitor ID and issues a new badge."
+    },
+    "expected": "RETRY",
+    "primaryIntent": "Compare visitor and contractor badge renewal",
+    "secondaryIntents": [],
+    "mandatory": ["Explain visitor badge renewal", "Explain contractor badge renewal", "Compare the renewal procedures"],
+    "optional": [],
+    "constraints": ["Exclude initial registration"]
+  },
+  {
+    "id": "optional-example",
+    "input": {
+      "question": "Explain how to submit the expense form. An example would be nice if available.",
+      "answer": "Open the expense portal, select New Claim, attach your receipts and select Submit."
+    },
+    "expected": "RESOLVE",
+    "primaryIntent": "Learn how to submit the expense form",
+    "secondaryIntents": [],
+    "mandatory": ["Describe how to submit the expense form"],
+    "optional": ["Give an example if available"],
+    "constraints": []
+  },
+  {
+    "id": "supplied-reference",
+    "input": {
+      "question": "What about the second option?",
+      "answer": "The second option is supervised pickup. Bring your staff badge."
+    },
+    "history": [
+      { "role": "user", "text": "What options are available to collect the laptop?" },
+      { "role": "assistant", "text": "1. Delivery.\n2. Supervised pickup." }
+    ],
+    "expected": "RESOLVE",
+    "primaryIntent": "Get information about supervised laptop pickup",
+    "secondaryIntents": [],
+    "mandatory": ["Explain supervised laptop pickup"],
+    "optional": [],
+    "constraints": []
+  },
+  {
+    "id": "routine-after-normalization",
+    "input": { "question": "Hiiii KEEN!!!", "answer": "Hello there! How can I help?" },
+    "expected": "RESOLVE",
+    "fastPath": "L2_SOCIAL_GREETING"
+  },
+  {
+    "id": "gratitude-with-substantive-request",
+    "input": { "question": "Thanks, buddy. How do I claim mileage?", "answer": "You're welcome!" },
+    "expected": "RETRY",
+    "mandatory": ["Explain the mileage claim procedure"],
+    "optional": [],
+    "constraints": []
+  }
+]

@@ -1,0 +1,21 @@
+[
+  {"question":" THANKS! ","answer":"No problem.","courtesy":true},
+  {"question":"Thank you.","answer":"You’re welcome!","courtesy":true},
+  {"question":"Sorry!","answer":"No problem","courtesy":true},
+  {"question":"I’m so sorry.","answer":"No worries.","courtesy":true},
+  {"question":"Hi","answer":"Hello! How can I help?","courtesy":true},
+  {"question":"Good   morning!","answer":"Good morning!","courtesy":true},
+  {"question":"Okay.","answer":"Sure!","courtesy":true},
+  {"question":"Got it!","answer":"Glad I could help.","courtesy":true},
+  {"question":"Bye","answer":"Goodbye!","courtesy":true},
+  {"question":"Hola","answer":"Hola!","courtesy":true},
+  {"question":"Hi, how many annual leaves do I have?","answer":"Hello!","courtesy":false},
+  {"question":"Thanks, but you did not answer my question.","answer":"You're welcome.","courtesy":false},
+  {"question":"Sorry, can you explain the reimbursement policy?","answer":"No problem.","courtesy":false},
+  {"question":"Okay, what about the second item?","answer":"Sure.","courtesy":false},
+  {"question":"Good morning, I cannot access my account.","answer":"Good morning!","courtesy":false},
+  {"question":"Thank you, but the issue remains unresolved.","answer":"Glad I could help.","courtesy":false},
+  {"question":"Yes","answer":"Sure","courtesy":false},
+  {"question":"Continue","answer":"Glad I could help","courtesy":false},
+  {"question":"Hi","answer":"Expenses are reimbursed after approval.","courtesy":false}
+]

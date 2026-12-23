@@ -1,0 +1,49 @@
+**/.env
+**/.env.*
+!**/.env.example
+node_modules/
+dist/
+coverage/
+*.log
+.keen-local/
+.DS_Store
+Thumbs.db
+
+build/
+
+
+
+.cache/
+
+# Markdown documentation: internal notes stay local; the README and the public guides are published.
+*.md
+!/README.md
+!/docs/API_INTEGRATION.md
+!/docs/DECISION_PROMPT.md
+!/docs/DEPLOYMENT.md
+!/docs/KEEN_System_Design_and_Data_Model.md
+
+# Test sources and fixtures
+*.test.*
+*.spec.*
+__tests__/
+tests/
+backend/fixtures/
+
+# Backend CI compiles these test sources and reads the labelled JSON fixtures.
+!/backend/src/tests/
+!/backend/src/tests/*.ts
+!/backend/fixtures/
+!/backend/fixtures/*.json
+
+# Generated test reports and browser captures
+test-results/
+playwright-report/
+playwright/.cache/
+blob-report/
+.nyc_output/
+junit*.xml
+/docs/screenshots/
+
+# PNG images
+*.[pP][nN][gG]

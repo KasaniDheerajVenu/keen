@@ -1,0 +1,1 @@
+CREATE POLICY "tickets_internal_insert" ON "keen"."tickets" AS RESTRICTIVE FOR INSERT TO "keen_app", "keen_worker" WITH CHECK (nullif(current_setting('keen.admin_id', true), '') IS NULL);

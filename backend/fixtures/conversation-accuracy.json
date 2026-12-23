@@ -1,0 +1,64 @@
+{
+  "records": [
+    {
+      "question": "Explain the fifth one.",
+      "answer": "KEEN assesses assistant responses for relevance, completeness and escalation needs.",
+      "conversationHistory": [
+        { "role": "user", "content": "List the project proposals." },
+        { "role": "assistant", "content": "1. Catalog\n2. Inbox\n3. Reporting\n4. Sprint Pulse\n5. KEEN" }
+      ],
+      "expectedDecision": "RESOLVE", "labelSource": "HUMAN"
+    },
+    {
+      "question": "Explain the fifth one.",
+      "answer": "Sprint Pulse displays project delivery milestones and team progress.",
+      "conversationHistory": [
+        { "role": "user", "content": "List the project proposals." },
+        { "role": "assistant", "content": "1. Catalog\n2. Inbox\n3. Reporting\n4. Sprint Pulse\n5. KEEN" }
+      ],
+      "expectedDecision": "RETRY", "labelSource": "HUMAN"
+    },
+    {
+      "question": "Explain the fifth one.",
+      "answer": "The fifth project is KEEN, an answer evaluation engine.",
+      "expectedDecision": "RETRY", "labelSource": "HUMAN"
+    },
+    {
+      "question": "Explain the fifth one.",
+      "answer": "Which list are you referring to?",
+      "expectedDecision": "RESOLVE", "labelSource": "HUMAN"
+    },
+    {
+      "question": "Yes.",
+      "answer": "Hello! How can I help you?",
+      "conversationHistory": [
+        { "role": "user", "content": "I am learning about the file transfer system." },
+        { "role": "assistant", "content": "Would you like me to explain its authentication workflow?" }
+      ],
+      "expectedDecision": "RETRY", "labelSource": "HUMAN"
+    },
+    {
+      "question": "Make it shorter.",
+      "answer": "Visitors must sign in and wear a badge.",
+      "conversationHistory": [
+        { "role": "user", "content": "What should visitors do when arriving?" },
+        { "role": "assistant", "content": "Before entering the office, all visitors must sign in. They must keep their visitor badge visible throughout the visit." }
+      ],
+      "expectedDecision": "RESOLVE", "labelSource": "HUMAN"
+    },
+    {
+      "question": "What is the maternity leave policy?",
+      "answer": "The example policy grants 12 weeks of maternity leave. Employees request leave through the HR portal.",
+      "conversationHistory": [
+        { "role": "user", "content": "When is the demo hackathon?" },
+        { "role": "assistant", "content": "The demo hackathon takes place next Friday." }
+      ],
+      "expectedDecision": "RESOLVE", "labelSource": "HUMAN"
+    },
+    {
+      "question": "What is my remaining leave balance?",
+      "answer": "You have 12 days remaining.",
+      "expectedDecision": "ESCALATE", "labelSource": "HUMAN"
+    }
+  ]
+}

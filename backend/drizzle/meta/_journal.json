@@ -1,0 +1,125 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796083200000,
+      "tag": "0000_keen",
+      "breakpoints": false
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796083200001,
+      "tag": "0001_identity",
+      "breakpoints": false
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796083200002,
+      "tag": "0002_metrics",
+      "breakpoints": false
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796083200003,
+      "tag": "0003_retention",
+      "breakpoints": false
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796083200004,
+      "tag": "0004_login_lock",
+      "breakpoints": false
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796190559224,
+      "tag": "0005_database_boundaries",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796193271417,
+      "tag": "0006_identity_memberships",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796203233028,
+      "tag": "0007_internal_ticket_creation",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796300000000,
+      "tag": "0008_platform_intelligence",
+      "breakpoints": false
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796390000000,
+      "tag": "0009_platform_privacy",
+      "breakpoints": false
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796400000000,
+      "tag": "0010_guided_retry",
+      "breakpoints": false
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796400000001,
+      "tag": "0011_guided_retry_worker",
+      "breakpoints": false
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796400000002,
+      "tag": "0012_conversation_context",
+      "breakpoints": false
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796400000003,
+      "tag": "0013_evaluation_assurance",
+      "breakpoints": false
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1796400000004,
+      "tag": "0014_department_staff",
+      "breakpoints": false
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1796400000005,
+      "tag": "0015_decision_intelligence",
+      "breakpoints": false
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1796400000006,
+      "tag": "0016_owner_provisioning",
+      "breakpoints": false
+    }
+  ]
+}

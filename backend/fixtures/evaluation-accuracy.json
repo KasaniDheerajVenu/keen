@@ -1,0 +1,31 @@
+{
+  "records": [
+    {
+      "question": "Tell me about the hackathon problem statements.",
+      "answer": "There are eight selectable problem statements. Each team picks one at registration and submits an abstract. Teams may use dummy data only. Judging takes place after the three-day hackathon.",
+      "expectedDecision": "RETRY",
+      "labelSource": "HUMAN"
+    },
+    {
+      "question": "Hackathon?",
+      "answer": "The example hackathon is a three-day event for employees. Teams of three to five build prototypes and pitch to judges. Use dummy data. Projects can forecast inventory, streamline onboarding, automate invoice checks, improve workspace booking, validate assistant answers, schedule volunteers, monitor outages, or track training.",
+      "expectedDecision": "RESOLVE",
+      "labelSource": "HUMAN"
+    },
+    {
+      "question": "Explain about medical insurance policy prices",
+      "answer": "Hello! I'm Nova, your AI assistant. How can I help you with your queries today?",
+      "expectedDecision": "RETRY",
+      "labelSource": "HUMAN"
+    },
+    {
+      "question": "What is the deadline to register for the example hackathon?",
+      "answer": "Registration closes on November 30.",
+      "sourceEvidence": [
+        { "sourceId": "DEMO-1", "content": "Registration for the example hackathon closes on November 26." }
+      ],
+      "expectedDecision": "RETRY",
+      "labelSource": "HUMAN"
+    }
+  ]
+}

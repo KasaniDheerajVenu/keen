@@ -1,0 +1,9 @@
+{
+  "records": [
+    {"question":"Hi","answer":"Hello!","expectedDecision":"RESOLVE","labelSource":"AUTOMATED"},
+    {"question":"What is the training policy?","answer":"I don't know.","expectedDecision":"RETRY","labelSource":"AUTOMATED"},
+    {"question":"How many leaves do I have?","answer":"I cannot access your leave record.","expectedDecision":"RETRY","labelSource":"AUTOMATED"},
+    {"question":"What is the training and security policy?","answer":"Employees must use strong passwords.","expectedDecision":"RETRY","labelSource":"AUTOMATED"},
+    {"question":"Explain the health and safety policy in a table.","answer":"Employees report hazards to their supervisor."}
+  ]
+}

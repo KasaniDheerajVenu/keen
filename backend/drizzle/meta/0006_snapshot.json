@@ -1,0 +1,3086 @@
+{
+  "id": "4673a8f4-ce5e-4d8f-b161-6be53d44a53c",
+  "prevId": "2cfb6f82-b664-482e-b09b-af253aa5fff8",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "keen.admin_memberships": {
+      "name": "admin_memberships",
+      "schema": "keen",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "admin_user_id": {
+          "name": "admin_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "role": {
+          "name": "role",
+          "type": "membership_role",
+          "typeSchema": "keen",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'ACTIVE'"
+        },
+        "created_by_admin_id": {
+          "name": "created_by_admin_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "memberships_user": {
+          "name": "memberships_user",
+          "columns": [
+            {
+              "expression": "admin_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "admin_memberships_admin_user_id_fkey": {
+          "name": "admin_memberships_admin_user_id_fkey",
+          "tableFrom": "admin_memberships",
+          "columnsFrom": [
+            "admin_user_id"
+          ],
+          "tableTo": "admin_users",
+          "schemaTo": "keen",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        },
+        "admin_memberships_created_by_admin_id_fkey": {
+          "name": "admin_memberships_created_by_admin_id_fkey",
+          "tableFrom": "admin_memberships",
+          "columnsFrom": [
+            "created_by_admin_id"
+          ],
+          "tableTo": "admin_users",
+          "schemaTo": "keen",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        },
+        "admin_memberships_tenant_id_fkey": {
+          "name": "admin_memberships_tenant_id_fkey",
+          "tableFrom": "admin_memberships",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "tableTo": "tenants",
+          "schemaTo": "keen",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "admin_memberships_tenant_id_admin_user_id_key": {
+          "name": "admin_memberships_tenant_id_admin_user_id_key",
+          "columns": [
+            "tenant_id",
+            "admin_user_id"
+          ],
+          "nullsNotDistinct": false
+        },
+        "admin_memberships_tenant_id_id_admin_user_id_key": {
+          "name": "admin_memberships_tenant_id_id_admin_user_id_key",
+          "columns": [
+            "tenant_id",
+            "id",
+            "admin_user_id"
+          ],
+          "nullsNotDistinct": false
+        },
+        "admin_memberships_tenant_id_id_key": {
+          "name": "admin_memberships_tenant_id_id_key",
+          "columns": [
+            "tenant_id",
+            "id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "lookup_memberships": {
+          "name": "lookup_memberships",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "keen_lookup"
+          ],
+          "using": "true"
+        },
+        "tenant_scope": {
+          "name": "tenant_scope",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "keen_app",
+            "keen_worker"
+          ],
+          "using": "(tenant_id = keen.tenant_context())",
+          "withCheck": "(tenant_id = keen.tenant_context())"
+        }
+      },
+      "checkConstraints": {
+        "admin_memberships_status_check": {
+          "name": "admin_memberships_status_check",
+          "value": "(status = ANY (ARRAY['ACTIVE'::text, 'REVOKED'::text]))"
+        },
+        "admin_memberships_version_check": {
+          "name": "admin_memberships_version_check",
+          "value": "(version > 0)"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "keen.admin_sessions": {
+      "name": "admin_sessions",
+      "schema": "keen",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "admin_user_id": {
+          "name": "admin_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "membership_id": {
+          "name": "membership_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "refresh_token_hash": {
+          "name": "refresh_token_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "revoked_at": {
+          "name": "revoked_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "last_used_at": {
+          "name": "last_used_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "sessions_user": {
+          "name": "sessions_user",
+          "columns": [
+            {
+              "expression": "admin_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "admin_sessions_admin_user_id_fkey": {
+          "name": "admin_sessions_admin_user_id_fkey",
+          "tableFrom": "admin_sessions",
+          "columnsFrom": [
+            "admin_user_id"
+          ],
+          "tableTo": "admin_users",
+          "schemaTo": "keen",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        },
+        "admin_sessions_tenant_id_fkey": {
+          "name": "admin_sessions_tenant_id_fkey",
+          "tableFrom": "admin_sessions",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "tableTo": "tenants",
+          "schemaTo": "keen",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        },
+        "admin_sessions_tenant_id_membership_id_admin_user_id_fkey": {
+          "name": "admin_sessions_tenant_id_membership_id_admin_user_id_fkey",
+          "tableFrom": "admin_sessions",
+          "columnsFrom": [
+            "tenant_id",
+            "membership_id",
+            "admin_user_id"
+          ],
+          "tableTo": "admin_memberships",
+          "schemaTo": "keen",
+          "columnsTo": [
+            "tenant_id",
+            "id",
+            "admin_user_id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "admin_sessions_refresh_token_hash_key": {
+          "name": "admin_sessions_refresh_token_hash_key",
+          "columns": [
+            "refresh_token_hash"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "lookup_sessions": {
+          "name": "lookup_sessions",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "keen_lookup"
+          ],
+          "using": "true"
+        },
+        "session_scope": {
+          "name": "session_scope",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "keen_app"
+          ],
+          "using": "(admin_user_id = (NULLIF(current_setting('keen.admin_id'::text, true), ''::text))::uuid)",
+          "withCheck": "(admin_user_id = (NULLIF(current_setting('keen.admin_id'::text, true), ''::text))::uuid)"
+        }
+      },
+      "checkConstraints": {
+        "admin_sessions_check": {
+          "name": "admin_sessions_check",
+          "value": "((tenant_id IS NULL) = (membership_id IS NULL))"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "keen.admin_users": {
+      "name": "admin_users",
+      "schema": "keen",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "email": {
+          "name": "email",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "full_name": {
+          "name": "full_name",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "password_hash": {
+          "name": "password_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "is_platform_admin": {
+          "name": "is_platform_admin",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "status": {
+          "name": "status",
+          "type": "account_status",
+          "typeSchema": "keen",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'INVITED'"
+        },
+        "activation_hash": {
+          "name": "activation_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "activation_expires_at": {
+          "name": "activation_expires_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "email_verified_at": {
+          "name": "email_verified_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "last_login_at": {
+          "name": "last_login_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "admin_users_activation_hash_key": {
+          "name": "admin_users_activation_hash_key",
+          "columns": [
+            "activation_hash"
+          ],
+          "nullsNotDistinct": false
+        },
+        "admin_users_email_key": {
+          "name": "admin_users_email_key",
+          "columns": [
+            "email"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "identity_scope": {
+          "name": "identity_scope",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "keen_app"
+          ],
+          "using": "((id = (NULLIF(current_setting('keen.admin_id'::text, true), ''::text))::uuid) OR (EXISTS ( SELECT 1\n   FROM keen.admin_memberships m\n  WHERE (m.admin_user_id = admin_users.id))))"
+        },
+        "lookup_users": {
+          "name": "lookup_users",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "keen_lookup"
+          ],
+          "using": "true",
+          "withCheck": "true"
+        }
+      },
+      "checkConstraints": {
+        "admin_users_check": {
+          "name": "admin_users_check",
+          "value": "((status <> 'ACTIVE'::keen.account_status) OR (password_hash IS NOT NULL))"
+        },
+        "admin_users_email_check": {
+          "name": "admin_users_email_check",
+          "value": "((email)::text = lower((email)::text))"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "keen.assistant_credentials": {
+      "name": "assistant_credentials",
+      "schema": "keen",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "assistant_id": {
+          "name": "assistant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "key_prefix": {
+          "name": "key_prefix",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "secret_hash": {
+          "name": "secret_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "scopes": {
+          "name": "scopes",
+          "type": "text[]",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'ACTIVE'"
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "last_used_at": {
+          "name": "last_used_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_by_membership_id": {
+          "name": "created_by_membership_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "revoked_at": {
+          "name": "revoked_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "assistant_credentials_tenant_id_assistant_id_fkey": {
+          "name": "assistant_credentials_tenant_id_assistant_id_fkey",
+          "tableFrom": "assistant_credentials",
+          "columnsFrom": [
+            "tenant_id",
+            "assistant_id"
+          ],
+          "tableTo": "assistants",
+          "schemaTo": "keen",
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        },
+        "assistant_credentials_tenant_id_created_by_membership_id_fkey": {
+          "name": "assistant_credentials_tenant_id_created_by_membership_id_fkey",
+          "tableFrom": "assistant_credentials",
+          "columnsFrom": [
+            "tenant_id",
+            "created_by_membership_id"
+          ],
+          "tableTo": "admin_memberships",
+          "schemaTo": "keen",
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "assistant_credentials_key_prefix_key": {
+          "name": "assistant_credentials_key_prefix_key",
+          "columns": [
+            "key_prefix"
+          ],
+          "nullsNotDistinct": false
+        },
+        "assistant_credentials_tenant_id_assistant_id_id_key": {
+          "name": "assistant_credentials_tenant_id_assistant_id_id_key",
+          "columns": [
+            "tenant_id",
+            "assistant_id",
+            "id"
+          ],
+          "nullsNotDistinct": false
+        },
+        "assistant_credentials_tenant_id_id_key": {
+          "name": "assistant_credentials_tenant_id_id_key",
+          "columns": [
+            "tenant_id",
+            "id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "lookup_credentials": {
+          "name": "lookup_credentials",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "keen_lookup"
+          ],
+          "using": "true"
+        },
+        "tenant_scope": {
+          "name": "tenant_scope",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "keen_app",
+            "keen_worker"
+          ],
+          "using": "(tenant_id = keen.tenant_context())",
+          "withCheck": "(tenant_id = keen.tenant_context())"
+        }
+      },
+      "checkConstraints": {
+        "assistant_credentials_scopes_check": {
+          "name": "assistant_credentials_scopes_check",
+          "value": "((cardinality(scopes) > 0) AND (scopes <@ ARRAY['evaluation:create'::text, 'evaluation:read'::text]))"
+        },
+        "assistant_credentials_status_check": {
+          "name": "assistant_credentials_status_check",
+          "value": "(status = ANY (ARRAY['ACTIVE'::text, 'REVOKED'::text]))"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "keen.assistants": {
+      "name": "assistants",
+      "schema": "keen",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "code": {
+          "name": "code",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "varchar(1500)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "''"
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'ACTIVE'"
+        },
+        "created_by_membership_id": {
+          "name": "created_by_membership_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "assistants_tenant_id_created_by_membership_id_fkey": {
+          "name": "assistants_tenant_id_created_by_membership_id_fkey",
+          "tableFrom": "assistants",
+          "columnsFrom": [
+            "tenant_id",
+            "created_by_membership_id"
+          ],
+          "tableTo": "admin_memberships",
+          "schemaTo": "keen",
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        },
+        "assistants_tenant_id_fkey": {
+          "name": "assistants_tenant_id_fkey",
+          "tableFrom": "assistants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "tableTo": "tenants",
+          "schemaTo": "keen",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "assistants_tenant_id_code_key": {
+          "name": "assistants_tenant_id_code_key",
+          "columns": [
+            "tenant_id",
+            "code"
+          ],
+          "nullsNotDistinct": false
+        },
+        "assistants_tenant_id_id_key": {
+          "name": "assistants_tenant_id_id_key",
+          "columns": [
+            "tenant_id",
+            "id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "lookup_assistants": {
+          "name": "lookup_assistants",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "keen_lookup"
+          ],
+          "using": "true"
+        },
+        "tenant_scope": {
+          "name": "tenant_scope",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "keen_app",
+            "keen_worker"
+          ],
+          "using": "(tenant_id = keen.tenant_context())",
+          "withCheck": "(tenant_id = keen.tenant_context())"
+        }
+      },
+      "checkConstraints": {
+        "assistants_status_check": {
+          "name": "assistants_status_check",
+          "value": "(status = ANY (ARRAY['ACTIVE'::text, 'DISABLED'::text]))"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "keen.conversation_sessions": {
+      "name": "conversation_sessions",
+      "schema": "keen",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "assistant_id": {
+          "name": "assistant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "external_session_id": {
+          "name": "external_session_id",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "external_requester_id": {
+          "name": "external_requester_id",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "last_activity_at": {
+          "name": "last_activity_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "conversation_sessions_tenant_id_assistant_id_fkey": {
+          "name": "conversation_sessions_tenant_id_assistant_id_fkey",
+          "tableFrom": "conversation_sessions",
+          "columnsFrom": [
+            "tenant_id",
+            "assistant_id"
+          ],
+          "tableTo": "assistants",
+          "schemaTo": "keen",
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "conversation_sessions_tenant_id_assistant_id_external_sessi_key": {
+          "name": "conversation_sessions_tenant_id_assistant_id_external_sessi_key",
+          "columns": [
+            "tenant_id",
+            "assistant_id",
+            "external_session_id"
+          ],
+          "nullsNotDistinct": false
+        },
+        "conversation_sessions_tenant_id_assistant_id_id_key": {
+          "name": "conversation_sessions_tenant_id_assistant_id_id_key",
+          "columns": [
+            "tenant_id",
+            "assistant_id",
+            "id"
+          ],
+          "nullsNotDistinct": false
+        },
+        "conversation_sessions_tenant_id_id_key": {
+          "name": "conversation_sessions_tenant_id_id_key",
+          "columns": [
+            "tenant_id",
+            "id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "tenant_scope": {
+          "name": "tenant_scope",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "keen_app",
+            "keen_worker"
+          ],
+          "using": "(tenant_id = keen.tenant_context())",
+          "withCheck": "(tenant_id = keen.tenant_context())"
+        }
+      },
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "keen.department_grants": {
+      "name": "department_grants",
+      "schema": "keen",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "membership_id": {
+          "name": "membership_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "department_id": {
+          "name": "department_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "access_level": {
+          "name": "access_level",
+          "type": "department_access",
+          "typeSchema": "keen",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_by_admin_id": {
+          "name": "created_by_admin_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "department_grants_created_by_admin_id_fkey": {
+          "name": "department_grants_created_by_admin_id_fkey",
+          "tableFrom": "department_grants",
+          "columnsFrom": [
+            "created_by_admin_id"
+          ],
+          "tableTo": "admin_users",
+          "schemaTo": "keen",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        },
+        "department_grants_tenant_id_department_id_fkey": {
+          "name": "department_grants_tenant_id_department_id_fkey",
+          "tableFrom": "department_grants",
+          "columnsFrom": [
+            "tenant_id",
+            "department_id"
+          ],
+          "tableTo": "departments",
+          "schemaTo": "keen",
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        },
+        "department_grants_tenant_id_membership_id_fkey": {
+          "name": "department_grants_tenant_id_membership_id_fkey",
+          "tableFrom": "department_grants",
+          "columnsFrom": [
+            "tenant_id",
+            "membership_id"
+          ],
+          "tableTo": "admin_memberships",
+          "schemaTo": "keen",
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "department_grants_pkey": {
+          "name": "department_grants_pkey",
+          "columns": [
+            "tenant_id",
+            "membership_id",
+            "department_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {
+        "tenant_scope": {
+          "name": "tenant_scope",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "keen_app",
+            "keen_worker"
+          ],
+          "using": "(tenant_id = keen.tenant_context())",
+          "withCheck": "(tenant_id = keen.tenant_context())"
+        }
+      },
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "keen.departments": {
+      "name": "departments",
+      "schema": "keen",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "code": {
+          "name": "code",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "varchar(1500)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "''"
+        },
+        "is_default": {
+          "name": "is_default",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "is_safety_destination": {
+          "name": "is_safety_destination",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "is_sensitive": {
+          "name": "is_sensitive",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "one_default_department": {
+          "name": "one_default_department",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "with": {},
+          "method": "btree",
+          "where": "is_default",
+          "concurrently": false
+        },
+        "one_safety_department": {
+          "name": "one_safety_department",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "with": {},
+          "method": "btree",
+          "where": "is_safety_destination",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "departments_tenant_id_fkey": {
+          "name": "departments_tenant_id_fkey",
+          "tableFrom": "departments",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "tableTo": "tenants",
+          "schemaTo": "keen",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "departments_tenant_id_code_key": {
+          "name": "departments_tenant_id_code_key",
+          "columns": [
+            "tenant_id",
+            "code"
+          ],
+          "nullsNotDistinct": false
+        },
+        "departments_tenant_id_id_key": {
+          "name": "departments_tenant_id_id_key",
+          "columns": [
+            "tenant_id",
+            "id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "tenant_scope": {
+          "name": "tenant_scope",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "keen_app",
+            "keen_worker"
+          ],
+          "using": "(tenant_id = keen.tenant_context())",
+          "withCheck": "(tenant_id = keen.tenant_context())"
+        }
+      },
+      "checkConstraints": {
+        "departments_check": {
+          "name": "departments_check",
+          "value": "((NOT is_safety_destination) OR is_sensitive)"
+        },
+        "departments_check1": {
+          "name": "departments_check1",
+          "value": "(is_active OR (NOT (is_default OR is_safety_destination)))"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "keen.evaluation_events": {
+      "name": "evaluation_events",
+      "schema": "keen",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "evaluation_id": {
+          "name": "evaluation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "event_type": {
+          "name": "event_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'EVALUATION_COMPLETED'"
+        },
+        "status": {
+          "name": "status",
+          "type": "job_status",
+          "typeSchema": "keen",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'PENDING'"
+        },
+        "attempt_count": {
+          "name": "attempt_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "available_at": {
+          "name": "available_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "lease_until": {
+          "name": "lease_until",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "lease_token": {
+          "name": "lease_token",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "last_error": {
+          "name": "last_error",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "metrics": {
+          "name": "metrics",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "processed_at": {
+          "name": "processed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "evaluation_events_pending": {
+          "name": "evaluation_events_pending",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "available_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "where": "status = 'PENDING'",
+          "concurrently": false
+        },
+        "evaluation_events_lease": {
+          "name": "evaluation_events_lease",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "lease_until",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "where": "status = 'PROCESSING'",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "evaluation_events_tenant_id_evaluation_id_fkey": {
+          "name": "evaluation_events_tenant_id_evaluation_id_fkey",
+          "tableFrom": "evaluation_events",
+          "columnsFrom": [
+            "tenant_id",
+            "evaluation_id"
+          ],
+          "tableTo": "evaluations",
+          "schemaTo": "keen",
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "evaluation_events_tenant_id_evaluation_id_event_type_key": {
+          "name": "evaluation_events_tenant_id_evaluation_id_event_type_key",
+          "columns": [
+            "tenant_id",
+            "evaluation_id",
+            "event_type"
+          ],
+          "nullsNotDistinct": false
+        },
+        "evaluation_events_tenant_id_id_key": {
+          "name": "evaluation_events_tenant_id_id_key",
+          "columns": [
+            "tenant_id",
+            "id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "tenant_scope": {
+          "name": "tenant_scope",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "keen_app",
+            "keen_worker"
+          ],
+          "using": "(tenant_id = keen.tenant_context())",
+          "withCheck": "(tenant_id = keen.tenant_context())"
+        }
+      },
+      "checkConstraints": {
+        "evaluation_events_attempt_count_check": {
+          "name": "evaluation_events_attempt_count_check",
+          "value": "(attempt_count >= 0)"
+        },
+        "evaluation_events_event_type_check": {
+          "name": "evaluation_events_event_type_check",
+          "value": "(event_type = 'EVALUATION_COMPLETED'::text)"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "keen.evaluations": {
+      "name": "evaluations",
+      "schema": "keen",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "assistant_id": {
+          "name": "assistant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "interaction_id": {
+          "name": "interaction_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "credential_id": {
+          "name": "credential_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "request_id": {
+          "name": "request_id",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "request_fingerprint": {
+          "name": "request_fingerprint",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "attempt_number": {
+          "name": "attempt_number",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "answer": {
+          "name": "answer",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "conversation_history": {
+          "name": "conversation_history",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'[]'::jsonb"
+        },
+        "source_evidence": {
+          "name": "source_evidence",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'[]'::jsonb"
+        },
+        "processing_status": {
+          "name": "processing_status",
+          "type": "processing_status",
+          "typeSchema": "keen",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'PENDING'"
+        },
+        "lease_until": {
+          "name": "lease_until",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "lease_token": {
+          "name": "lease_token",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "intent": {
+          "name": "intent",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "scope": {
+          "name": "scope",
+          "type": "answer_scope",
+          "typeSchema": "keen",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "department_id": {
+          "name": "department_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "decision": {
+          "name": "decision",
+          "type": "decision",
+          "typeSchema": "keen",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "priority": {
+          "name": "priority",
+          "type": "priority",
+          "typeSchema": "keen",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "reason_codes": {
+          "name": "reason_codes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "reason_message": {
+          "name": "reason_message",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "contract_clauses": {
+          "name": "contract_clauses",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "model_probabilities": {
+          "name": "model_probabilities",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "factual_verification": {
+          "name": "factual_verification",
+          "type": "verification",
+          "typeSchema": "keen",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "completed_layer": {
+          "name": "completed_layer",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "evaluator_version": {
+          "name": "evaluator_version",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "policy_version": {
+          "name": "policy_version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "policy_snapshot": {
+          "name": "policy_snapshot",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "retry_instruction": {
+          "name": "retry_instruction",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "latency_ms": {
+          "name": "latency_ms",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "node_trace": {
+          "name": "node_trace",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "input_tokens": {
+          "name": "input_tokens",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "response": {
+          "name": "response",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "completed_at": {
+          "name": "completed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "evaluations_recent": {
+          "name": "evaluations_recent",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "first"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "evaluations_recovery": {
+          "name": "evaluations_recovery",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "lease_until",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "where": "processing_status = 'PENDING'",
+          "concurrently": false
+        },
+        "evaluations_quota": {
+          "name": "evaluations_quota",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "lease_until",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "evaluations_tenant_id_assistant_id_credential_id_fkey": {
+          "name": "evaluations_tenant_id_assistant_id_credential_id_fkey",
+          "tableFrom": "evaluations",
+          "columnsFrom": [
+            "tenant_id",
+            "assistant_id",
+            "credential_id"
+          ],
+          "tableTo": "assistant_credentials",
+          "schemaTo": "keen",
+          "columnsTo": [
+            "tenant_id",
+            "assistant_id",
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        },
+        "evaluations_tenant_id_assistant_id_interaction_id_fkey": {
+          "name": "evaluations_tenant_id_assistant_id_interaction_id_fkey",
+          "tableFrom": "evaluations",
+          "columnsFrom": [
+            "tenant_id",
+            "assistant_id",
+            "interaction_id"
+          ],
+          "tableTo": "interactions",
+          "schemaTo": "keen",
+          "columnsTo": [
+            "tenant_id",
+            "assistant_id",
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        },
+        "evaluations_tenant_id_department_id_fkey": {
+          "name": "evaluations_tenant_id_department_id_fkey",
+          "tableFrom": "evaluations",
+          "columnsFrom": [
+            "tenant_id",
+            "department_id"
+          ],
+          "tableTo": "departments",
+          "schemaTo": "keen",
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "evaluations_tenant_id_assistant_id_request_id_key": {
+          "name": "evaluations_tenant_id_assistant_id_request_id_key",
+          "columns": [
+            "tenant_id",
+            "assistant_id",
+            "request_id"
+          ],
+          "nullsNotDistinct": false
+        },
+        "evaluations_tenant_id_id_key": {
+          "name": "evaluations_tenant_id_id_key",
+          "columns": [
+            "tenant_id",
+            "id"
+          ],
+          "nullsNotDistinct": false
+        },
+        "evaluations_tenant_id_interaction_id_attempt_number_key": {
+          "name": "evaluations_tenant_id_interaction_id_attempt_number_key",
+          "columns": [
+            "tenant_id",
+            "interaction_id",
+            "attempt_number"
+          ],
+          "nullsNotDistinct": false
+        },
+        "evaluations_tenant_id_interaction_id_id_decision_key": {
+          "name": "evaluations_tenant_id_interaction_id_id_decision_key",
+          "columns": [
+            "tenant_id",
+            "interaction_id",
+            "id",
+            "decision"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "lookup_aggregate": {
+          "name": "lookup_aggregate",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "keen_lookup"
+          ],
+          "using": "true"
+        },
+        "tenant_scope": {
+          "name": "tenant_scope",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "keen_app",
+            "keen_worker"
+          ],
+          "using": "(tenant_id = keen.tenant_context())",
+          "withCheck": "(tenant_id = keen.tenant_context())"
+        }
+      },
+      "checkConstraints": {
+        "evaluations_attempt_number_check": {
+          "name": "evaluations_attempt_number_check",
+          "value": "(attempt_number >= 0)"
+        },
+        "evaluations_check": {
+          "name": "evaluations_check",
+          "value": "((processing_status = 'COMPLETED'::keen.processing_status) = (decision IS NOT NULL))"
+        },
+        "evaluations_check1": {
+          "name": "evaluations_check1",
+          "value": "((processing_status <> 'COMPLETED'::keen.processing_status) OR ((priority IS NOT NULL) AND (reason_codes IS NOT NULL) AND (reason_message IS NOT NULL) AND (completed_at IS NOT NULL) AND (completed_layer IS NOT NULL) AND (response IS NOT NULL)))"
+        },
+        "evaluations_completed_layer_check": {
+          "name": "evaluations_completed_layer_check",
+          "value": "(completed_layer = 6)"
+        },
+        "evaluations_input_tokens_check": {
+          "name": "evaluations_input_tokens_check",
+          "value": "(input_tokens >= 0)"
+        },
+        "evaluations_latency_ms_check": {
+          "name": "evaluations_latency_ms_check",
+          "value": "(latency_ms >= 0)"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "keen.interactions": {
+      "name": "interactions",
+      "schema": "keen",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "assistant_id": {
+          "name": "assistant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "session_id": {
+          "name": "session_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "question": {
+          "name": "question",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "question_hash": {
+          "name": "question_hash",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "external_requester_id": {
+          "name": "external_requester_id",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "interaction_status",
+          "typeSchema": "keen",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'PENDING'"
+        },
+        "retry_count": {
+          "name": "retry_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "max_retries": {
+          "name": "max_retries",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "content_purged_at": {
+          "name": "content_purged_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "interactions_session": {
+          "name": "interactions_session",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "session_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "interactions_question": {
+          "name": "interactions_question",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "question_hash",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "interactions_retention": {
+          "name": "interactions_retention",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "updated_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "where": "content_purged_at IS NULL AND status IN ('RESOLVED','ESCALATED')",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "interactions_tenant_id_assistant_id_session_id_fkey": {
+          "name": "interactions_tenant_id_assistant_id_session_id_fkey",
+          "tableFrom": "interactions",
+          "columnsFrom": [
+            "tenant_id",
+            "assistant_id",
+            "session_id"
+          ],
+          "tableTo": "conversation_sessions",
+          "schemaTo": "keen",
+          "columnsTo": [
+            "tenant_id",
+            "assistant_id",
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "interactions_tenant_id_assistant_id_id_key": {
+          "name": "interactions_tenant_id_assistant_id_id_key",
+          "columns": [
+            "tenant_id",
+            "assistant_id",
+            "id"
+          ],
+          "nullsNotDistinct": false
+        },
+        "interactions_tenant_id_id_key": {
+          "name": "interactions_tenant_id_id_key",
+          "columns": [
+            "tenant_id",
+            "id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "tenant_scope": {
+          "name": "tenant_scope",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "keen_app",
+            "keen_worker"
+          ],
+          "using": "(tenant_id = keen.tenant_context())",
+          "withCheck": "(tenant_id = keen.tenant_context())"
+        }
+      },
+      "checkConstraints": {
+        "interactions_max_retries_check": {
+          "name": "interactions_max_retries_check",
+          "value": "((max_retries >= 0) AND (max_retries <= 5))"
+        },
+        "interactions_retry_count_check": {
+          "name": "interactions_retry_count_check",
+          "value": "(retry_count >= 0)"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "keen.security_audit_events": {
+      "name": "security_audit_events",
+      "schema": "keen",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "actor_type": {
+          "name": "actor_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "actor_id": {
+          "name": "actor_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "action": {
+          "name": "action",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "resource_type": {
+          "name": "resource_type",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "resource_id": {
+          "name": "resource_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "outcome": {
+          "name": "outcome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "metadata": {
+          "name": "metadata",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "security_audit_recent": {
+          "name": "security_audit_recent",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "first"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "auth_audit_recent": {
+          "name": "auth_audit_recent",
+          "columns": [
+            {
+              "expression": "action",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "first"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "where": "tenant_id IS NULL",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "security_audit_events_tenant_id_fkey": {
+          "name": "security_audit_events_tenant_id_fkey",
+          "tableFrom": "security_audit_events",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "tableTo": "tenants",
+          "schemaTo": "keen",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "security_audit_events_tenant_id_id_key": {
+          "name": "security_audit_events_tenant_id_id_key",
+          "columns": [
+            "tenant_id",
+            "id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "platform_audit": {
+          "name": "platform_audit",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "keen_app"
+          ],
+          "using": "tenant_id IS NULL AND keen.is_platform_actor()",
+          "withCheck": "tenant_id IS NULL AND (keen.is_platform_actor() OR action IN ('LOGIN_ATTEMPT','ACTIVATION_ATTEMPT','LOGIN','PASSWORD_ACTIVATED'))"
+        },
+        "lookup_auth_attempts": {
+          "name": "lookup_auth_attempts",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "keen_lookup"
+          ],
+          "using": "tenant_id IS NULL AND action IN ('LOGIN_ATTEMPT','ACTIVATION_ATTEMPT')"
+        },
+        "tenant_scope": {
+          "name": "tenant_scope",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "keen_app",
+            "keen_worker"
+          ],
+          "using": "(tenant_id = keen.tenant_context())",
+          "withCheck": "(tenant_id = keen.tenant_context())"
+        }
+      },
+      "checkConstraints": {
+        "security_audit_events_actor_type_check": {
+          "name": "security_audit_events_actor_type_check",
+          "value": "(actor_type = ANY (ARRAY['ADMIN'::text, 'SERVICE'::text, 'SYSTEM'::text]))"
+        },
+        "security_audit_events_outcome_check": {
+          "name": "security_audit_events_outcome_check",
+          "value": "(outcome = ANY (ARRAY['SUCCESS'::text, 'DENIED'::text, 'FAILURE'::text]))"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "keen.tenants": {
+      "name": "tenants",
+      "schema": "keen",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "name": {
+          "name": "name",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "slug": {
+          "name": "slug",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "tenant_status",
+          "typeSchema": "keen",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'INACTIVE'"
+        },
+        "settings": {
+          "name": "settings",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        },
+        "config_version": {
+          "name": "config_version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "tenants_slug_key": {
+          "name": "tenants_slug_key",
+          "columns": [
+            "slug"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "lookup_tenants": {
+          "name": "lookup_tenants",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "keen_lookup"
+          ],
+          "using": "true"
+        },
+        "platform_tenants": {
+          "name": "platform_tenants",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "keen_app"
+          ],
+          "using": "keen.is_platform_actor()",
+          "withCheck": "keen.is_platform_actor()"
+        },
+        "tenant_creation_guard": {
+          "name": "tenant_creation_guard",
+          "as": "RESTRICTIVE",
+          "for": "INSERT",
+          "to": [
+            "keen_app"
+          ],
+          "withCheck": "keen.is_platform_actor()"
+        },
+        "tenant_scope": {
+          "name": "tenant_scope",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "keen_app",
+            "keen_worker"
+          ],
+          "using": "(id = keen.tenant_context())"
+        }
+      },
+      "checkConstraints": {
+        "tenants_config_version_check": {
+          "name": "tenants_config_version_check",
+          "value": "(config_version > 0)"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "keen.ticket_events": {
+      "name": "ticket_events",
+      "schema": "keen",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ticket_id": {
+          "name": "ticket_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "actor_type": {
+          "name": "actor_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "actor_membership_id": {
+          "name": "actor_membership_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "event_type": {
+          "name": "event_type",
+          "type": "ticket_event_type",
+          "typeSchema": "keen",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "note": {
+          "name": "note",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "previous_values": {
+          "name": "previous_values",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        },
+        "new_values": {
+          "name": "new_values",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "ticket_events_history": {
+          "name": "ticket_events_history",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "ticket_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "ticket_created_once": {
+          "name": "ticket_created_once",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "ticket_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "with": {},
+          "method": "btree",
+          "where": "event_type = 'CREATED'",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "ticket_events_tenant_id_actor_membership_id_fkey": {
+          "name": "ticket_events_tenant_id_actor_membership_id_fkey",
+          "tableFrom": "ticket_events",
+          "columnsFrom": [
+            "tenant_id",
+            "actor_membership_id"
+          ],
+          "tableTo": "admin_memberships",
+          "schemaTo": "keen",
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        },
+        "ticket_events_tenant_id_ticket_id_fkey": {
+          "name": "ticket_events_tenant_id_ticket_id_fkey",
+          "tableFrom": "ticket_events",
+          "columnsFrom": [
+            "tenant_id",
+            "ticket_id"
+          ],
+          "tableTo": "tickets",
+          "schemaTo": "keen",
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "ticket_events_tenant_id_id_key": {
+          "name": "ticket_events_tenant_id_id_key",
+          "columns": [
+            "tenant_id",
+            "id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "tenant_scope": {
+          "name": "tenant_scope",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "keen_app",
+            "keen_worker"
+          ],
+          "using": "(tenant_id = keen.tenant_context())",
+          "withCheck": "(tenant_id = keen.tenant_context())"
+        }
+      },
+      "checkConstraints": {
+        "ticket_events_actor_type_check": {
+          "name": "ticket_events_actor_type_check",
+          "value": "(actor_type = ANY (ARRAY['SYSTEM'::text, 'ADMIN'::text]))"
+        },
+        "ticket_events_check": {
+          "name": "ticket_events_check",
+          "value": "((actor_type = 'ADMIN'::text) = (actor_membership_id IS NOT NULL))"
+        },
+        "ticket_events_check1": {
+          "name": "ticket_events_check1",
+          "value": "((event_type <> ALL (ARRAY['RESOLVED'::keen.ticket_event_type, 'REOPENED'::keen.ticket_event_type, 'NOTE_ADDED'::keen.ticket_event_type])) OR (NULLIF(btrim(note), ''::text) IS NOT NULL))"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "keen.tickets": {
+      "name": "tickets",
+      "schema": "keen",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ticket_number": {
+          "name": "ticket_number",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "interaction_id": {
+          "name": "interaction_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "evaluation_id": {
+          "name": "evaluation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "triggering_decision": {
+          "name": "triggering_decision",
+          "type": "decision",
+          "typeSchema": "keen",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'ESCALATE'"
+        },
+        "department_id": {
+          "name": "department_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "assigned_to_membership_id": {
+          "name": "assigned_to_membership_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "title": {
+          "name": "title",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "priority": {
+          "name": "priority",
+          "type": "priority",
+          "typeSchema": "keen",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "ticket_status",
+          "typeSchema": "keen",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'OPEN'"
+        },
+        "created_by_type": {
+          "name": "created_by_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "resolution_summary": {
+          "name": "resolution_summary",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "resolved_by_membership_id": {
+          "name": "resolved_by_membership_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "closed_by_membership_id": {
+          "name": "closed_by_membership_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "resolved_at": {
+          "name": "resolved_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "closed_at": {
+          "name": "closed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "tickets_worklist": {
+          "name": "tickets_worklist",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "department_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "first"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "tickets_assignee": {
+          "name": "tickets_assignee",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "assigned_to_membership_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "tickets_tenant_id_assigned_to_membership_id_fkey": {
+          "name": "tickets_tenant_id_assigned_to_membership_id_fkey",
+          "tableFrom": "tickets",
+          "columnsFrom": [
+            "tenant_id",
+            "assigned_to_membership_id"
+          ],
+          "tableTo": "admin_memberships",
+          "schemaTo": "keen",
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        },
+        "tickets_tenant_id_closed_by_membership_id_fkey": {
+          "name": "tickets_tenant_id_closed_by_membership_id_fkey",
+          "tableFrom": "tickets",
+          "columnsFrom": [
+            "tenant_id",
+            "closed_by_membership_id"
+          ],
+          "tableTo": "admin_memberships",
+          "schemaTo": "keen",
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        },
+        "tickets_tenant_id_department_id_fkey": {
+          "name": "tickets_tenant_id_department_id_fkey",
+          "tableFrom": "tickets",
+          "columnsFrom": [
+            "tenant_id",
+            "department_id"
+          ],
+          "tableTo": "departments",
+          "schemaTo": "keen",
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        },
+        "tickets_tenant_id_interaction_id_evaluation_id_triggering__fkey": {
+          "name": "tickets_tenant_id_interaction_id_evaluation_id_triggering__fkey",
+          "tableFrom": "tickets",
+          "columnsFrom": [
+            "tenant_id",
+            "interaction_id",
+            "evaluation_id",
+            "triggering_decision"
+          ],
+          "tableTo": "evaluations",
+          "schemaTo": "keen",
+          "columnsTo": [
+            "tenant_id",
+            "interaction_id",
+            "id",
+            "decision"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        },
+        "tickets_tenant_id_resolved_by_membership_id_fkey": {
+          "name": "tickets_tenant_id_resolved_by_membership_id_fkey",
+          "tableFrom": "tickets",
+          "columnsFrom": [
+            "tenant_id",
+            "resolved_by_membership_id"
+          ],
+          "tableTo": "admin_memberships",
+          "schemaTo": "keen",
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "tickets_tenant_id_id_key": {
+          "name": "tickets_tenant_id_id_key",
+          "columns": [
+            "tenant_id",
+            "id"
+          ],
+          "nullsNotDistinct": false
+        },
+        "tickets_tenant_id_interaction_id_key": {
+          "name": "tickets_tenant_id_interaction_id_key",
+          "columns": [
+            "tenant_id",
+            "interaction_id"
+          ],
+          "nullsNotDistinct": false
+        },
+        "tickets_tenant_id_ticket_number_key": {
+          "name": "tickets_tenant_id_ticket_number_key",
+          "columns": [
+            "tenant_id",
+            "ticket_number"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "tenant_scope": {
+          "name": "tenant_scope",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "keen_app",
+            "keen_worker"
+          ],
+          "using": "(tenant_id = keen.tenant_context())",
+          "withCheck": "(tenant_id = keen.tenant_context())"
+        }
+      },
+      "checkConstraints": {
+        "tickets_check": {
+          "name": "tickets_check",
+          "value": "((status <> ALL (ARRAY['RESOLVED'::keen.ticket_status, 'CLOSED'::keen.ticket_status])) OR ((resolved_at IS NOT NULL) AND (resolved_by_membership_id IS NOT NULL) AND (NULLIF(btrim(resolution_summary), ''::text) IS NOT NULL)))"
+        },
+        "tickets_check1": {
+          "name": "tickets_check1",
+          "value": "((status <> 'CLOSED'::keen.ticket_status) OR ((closed_at IS NOT NULL) AND (closed_by_membership_id IS NOT NULL)))"
+        },
+        "tickets_created_by_type_check": {
+          "name": "tickets_created_by_type_check",
+          "value": "(created_by_type = 'SYSTEM'::text)"
+        },
+        "tickets_triggering_decision_check": {
+          "name": "tickets_triggering_decision_check",
+          "value": "(triggering_decision = 'ESCALATE'::keen.decision)"
+        },
+        "tickets_version_check": {
+          "name": "tickets_version_check",
+          "value": "(version >= 1)"
+        }
+      },
+      "isRLSEnabled": true
+    }
+  },
+  "enums": {
+    "keen.account_status": {
+      "name": "account_status",
+      "schema": "keen",
+      "values": [
+        "INVITED",
+        "ACTIVE",
+        "DISABLED"
+      ]
+    },
+    "keen.answer_scope": {
+      "name": "answer_scope",
+      "schema": "keen",
+      "values": [
+        "GENERAL",
+        "CONTEXTUAL",
+        "PERSONAL",
+        "UNKNOWN"
+      ]
+    },
+    "keen.decision": {
+      "name": "decision",
+      "schema": "keen",
+      "values": [
+        "RESOLVE",
+        "RETRY",
+        "ESCALATE"
+      ]
+    },
+    "keen.department_access": {
+      "name": "department_access",
+      "schema": "keen",
+      "values": [
+        "VIEW",
+        "MANAGE"
+      ]
+    },
+    "keen.interaction_status": {
+      "name": "interaction_status",
+      "schema": "keen",
+      "values": [
+        "PENDING",
+        "RETRY_PENDING",
+        "RESOLVED",
+        "ESCALATED"
+      ]
+    },
+    "keen.job_status": {
+      "name": "job_status",
+      "schema": "keen",
+      "values": [
+        "PENDING",
+        "PROCESSING",
+        "COMPLETED",
+        "FAILED"
+      ]
+    },
+    "keen.membership_role": {
+      "name": "membership_role",
+      "schema": "keen",
+      "values": [
+        "TENANT_ADMIN",
+        "DEPARTMENT_ADMIN"
+      ]
+    },
+    "keen.priority": {
+      "name": "priority",
+      "schema": "keen",
+      "values": [
+        "NORMAL",
+        "HIGH",
+        "CRITICAL"
+      ]
+    },
+    "keen.processing_status": {
+      "name": "processing_status",
+      "schema": "keen",
+      "values": [
+        "PENDING",
+        "COMPLETED",
+        "FAILED"
+      ]
+    },
+    "keen.tenant_status": {
+      "name": "tenant_status",
+      "schema": "keen",
+      "values": [
+        "ACTIVE",
+        "SUSPENDED",
+        "INACTIVE"
+      ]
+    },
+    "keen.ticket_event_type": {
+      "name": "ticket_event_type",
+      "schema": "keen",
+      "values": [
+        "CREATED",
+        "ASSIGNED",
+        "REASSIGNED",
+        "NOTE_ADDED",
+        "STATUS_CHANGED",
+        "RESOLVED",
+        "CLOSED",
+        "REOPENED"
+      ]
+    },
+    "keen.ticket_status": {
+      "name": "ticket_status",
+      "schema": "keen",
+      "values": [
+        "OPEN",
+        "IN_PROGRESS",
+        "RESOLVED",
+        "CLOSED"
+      ]
+    },
+    "keen.verification": {
+      "name": "verification",
+      "schema": "keen",
+      "values": [
+        "NOT_EVALUATED",
+        "SUPPORTED",
+        "CONTRADICTED",
+        "UNCERTAIN"
+      ]
+    }
+  },
+  "schemas": {
+    "keen": "keen"
+  },
+  "views": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}
